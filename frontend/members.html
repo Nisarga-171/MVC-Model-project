@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Member Management</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #1e3c72;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ==============================
+           CONTAINER
+        ============================== */
+
+        .container {
+            padding: 30px;
+        }
+
+        .page-title {
+            margin-bottom: 20px;
+        }
+
+        .page-title h2 {
+            color: #222;
+        }
+
+        .page-title p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* ==============================
+           FORM
+        ============================== */
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+        .form-box h3 {
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .add-btn {
+            margin-top: 20px;
+
+            background: #1e3c72;
+            color: white;
+
+            border: none;
+            padding: 11px 22px;
+
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: #16315f;
+        }
+
+        /* ==============================
+           SEARCH
+        ============================== */
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 70%;
+            padding: 11px;
+
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .search-btn {
+            padding: 11px 20px;
+
+            background: #1e3c72;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        /* ==============================
+           TABLE
+        ============================== */
+
+        .table-box {
+            background: white;
+            padding: 20px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1e3c72;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .edit-btn {
+            background: #f39c12;
+            color: white;
+
+            border: none;
+            padding: 7px 12px;
+
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #c0392b;
+            color: white;
+
+            border: none;
+            padding: 7px 12px;
+
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .search-box input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <h1>Library Management System</h1>
+
+        <button
+            class="back-btn"
+            onclick="goBack()">
+            ← Dashboard
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- TITLE -->
+
+        <div class="page-title">
+
+            <h2>Member Management</h2>
+
+            <p>
+                Add, view, search, update and delete library members.
+            </p>
+
+        </div>
+
+
+        <!-- ADD MEMBER -->
+
+        <div class="form-box">
+
+            <h3>Add New Member</h3>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+
+                    <label>Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter member name">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Phone</label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        placeholder="Enter 10-digit phone number">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Address</label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Enter address">
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                onclick="addMember()">
+
+                Add Member
+
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by member name...">
+
+            <button
+                class="search-btn"
+                onclick="searchMembers()">
+
+                Search
+
+            </button>
+
+            <button
+                class="search-btn"
+                onclick="showAllMembers()">
+
+                Show All
+
+            </button>
+
+        </div>
+
+
+        <!-- MEMBER TABLE -->
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="memberTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        /* ==================================
+           DEMO MEMBER DATA
+        ================================== */
+
+        let members = [
+
+            {
+                id: 1,
+                name: "Rahul Sharma",
+                email: "rahul@gmail.com",
+                phone: "9876543210",
+                address: "Mumbai"
+            },
+
+            {
+                id: 4,
+                name: "Priya Patil",
+                email: "priya@gmail.com",
+                phone: "9123456780",
+                address: "Mumbai"
+            },
+
+            {
+                id: 5,
+                name: "Nisarga Jagdale",
+                email: "nisarga@gmail.com",
+                phone: "9870831783",
+                address: "Mumbai"
+            }
+
+        ];
+
+
+        /* ==================================
+           DISPLAY MEMBERS
+        ================================== */
+
+        function displayMembers(memberList) {
+
+            const table =
+                document.getElementById("memberTable");
+
+            table.innerHTML = "";
+
+            if (memberList.length === 0) {
+
+                table.innerHTML =
+                    "<tr><td colspan='6'>No members found.</td></tr>";
+
+                return;
+            }
+
+
+            memberList.forEach(function(member) {
+
+                const row =
+                    document.createElement("tr");
+
+                row.innerHTML = `
+
+                    <td>${member.id}</td>
+
+                    <td>${member.name}</td>
+
+                    <td>${member.email}</td>
+
+                    <td>${member.phone}</td>
+
+                    <td>${member.address}</td>
+
+                    <td>
+
+                        <button
+                            class="edit-btn"
+                            onclick="editMember(${member.id})">
+                            Edit
+                        </button>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteMember(${member.id})">
+                            Delete
+                        </button>
+
+                    </td>
+
+                `;
+
+                table.appendChild(row);
+
+            });
+
+        }
+
+
+        /* ==================================
+           SHOW ALL
+        ================================== */
+
+        function showAllMembers() {
+
+            displayMembers(members);
+
+        }
+
+
+        /* ==================================
+           ADD MEMBER
+        ================================== */
+
+        function addMember() {
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const address =
+                document.getElementById("address").value.trim();
+
+            const message =
+                document.getElementById("message");
+
+
+            if (!name || !email || !phone || !address) {
+
+                message.textContent =
+                    "Please fill all member details.";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            if (!/^\d{10}$/.test(phone)) {
+
+                message.textContent =
+                    "Phone number must contain 10 digits.";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            const duplicateEmail =
+                members.some(function(member) {
+
+                    return member.email.toLowerCase()
+                        === email.toLowerCase();
+
+                });
+
+
+            if (duplicateEmail) {
+
+                message.textContent =
+                    "This email is already registered.";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            const newId =
+                members.length === 0
+                    ? 1
+                    : Math.max(
+                        ...members.map(member => member.id)
+                    ) + 1;
+
+
+            const newMember = {
+
+                id: newId,
+                name: name,
+                email: email,
+                phone: phone,
+                address: address
+
+            };
+
+
+            members.push(newMember);
+
+            displayMembers(members);
+
+
+            message.textContent =
+                "Member added successfully!";
+
+            message.style.color = "green";
+
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("address").value = "";
+
+        }
+
+
+        /* ==================================
+           SEARCH
+        ================================== */
+
+        function searchMembers() {
+
+            const search =
+                document.getElementById("searchInput")
+                    .value
+                    .toLowerCase()
+                    .trim();
+
+
+            const filtered =
+                members.filter(function(member) {
+
+                    return member.name
+                        .toLowerCase()
+                        .includes(search);
+
+                });
+
+
+            displayMembers(filtered);
+
+        }
+
+
+        /* ==================================
+           DELETE
+        ================================== */
+
+        function deleteMember(id) {
+
+            const confirmed =
+                confirm(
+                    "Are you sure you want to delete this member?"
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            members =
+                members.filter(function(member) {
+
+                    return member.id !== id;
+
+                });
+
+
+            displayMembers(members);
+
+        }
+
+
+        /* ==================================
+           EDIT
+        ================================== */
+
+        function editMember(id) {
+
+            const member =
+                members.find(function(member) {
+
+                    return member.id === id;
+
+                });
+
+
+            if (!member) {
+                return;
+            }
+
+
+            const newName =
+                prompt("Enter new name:", member.name);
+
+            if (newName === null) {
+                return;
+            }
+
+
+            const newPhone =
+                prompt("Enter new phone:", member.phone);
+
+            if (newPhone === null) {
+                return;
+            }
+
+
+            if (!/^\d{10}$/.test(newPhone)) {
+
+                alert("Phone number must contain 10 digits.");
+
+                return;
+            }
+
+
+            member.name = newName;
+            member.phone = newPhone;
+
+
+            displayMembers(members);
+
+        }
+
+
+        /* ==================================
+           BACK TO DASHBOARD
+        ================================== */
+
+        function goBack() {
+
+            window.location.href =
+                "dashboard.html";
+
+        }
+
+
+        /* ==================================
+           INITIAL DISPLAY
+        ================================== */
+
+        displayMembers(members);
+
+    </script>
+
+</body>
+
+</html>

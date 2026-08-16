@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Return Book</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #1e3c72;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h2 {
+            color: #222;
+        }
+
+        .title p {
+            color: #666;
+            margin-top: 6px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-box h3 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .return-btn {
+            margin-top: 25px;
+            padding: 13px 25px;
+
+            background: #1e3c72;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .return-btn:hover {
+            background: #16315f;
+        }
+
+        .result-box {
+            display: none;
+
+            margin-top: 25px;
+            padding: 20px;
+
+            background: #f0fff4;
+            border-left: 5px solid #2e8b57;
+
+            border-radius: 8px;
+        }
+
+        .result-box p {
+            margin-bottom: 10px;
+        }
+
+        .fine {
+            font-size: 22px;
+            font-weight: bold;
+            color: #c0392b;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <h1>Library Management System</h1>
+
+        <button
+            class="back-btn"
+            onclick="goBack()">
+            ← Dashboard
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="title">
+
+            <h2>Return Book</h2>
+
+            <p>
+                Return an issued book and calculate the applicable fine.
+            </p>
+
+        </div>
+
+
+        <div class="form-box">
+
+            <h3>Return Details</h3>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+
+                    <label for="issueId">
+                        Issue ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="issueId"
+                        min="1"
+                        placeholder="Enter Issue ID">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="dueDate">
+                        Due Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dueDate">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="returnDate">
+                        Return Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="returnDate">
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="return-btn"
+                onclick="returnBook()">
+
+                Return Book
+
+            </button>
+
+
+            <p id="message"></p>
+
+
+            <div
+                class="result-box"
+                id="resultBox">
+
+                <p>
+                    <strong>Issue ID:</strong>
+                    <span id="resultIssueId"></span>
+                </p>
+
+                <p>
+                    <strong>Return Date:</strong>
+                    <span id="resultReturnDate"></span>
+                </p>
+
+                <p>
+                    <strong>Late Days:</strong>
+                    <span id="lateDays"></span>
+                </p>
+
+                <p class="fine">
+                    Fine: ₹<span id="fineAmount"></span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    Book returned successfully!
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const FINE_PER_DAY = 5;
+
+
+        function returnBook() {
+
+            const issueId =
+                document.getElementById("issueId").value;
+
+            const dueDateValue =
+                document.getElementById("dueDate").value;
+
+            const returnDateValue =
+                document.getElementById("returnDate").value;
+
+            const message =
+                document.getElementById("message");
+
+            const resultBox =
+                document.getElementById("resultBox");
+
+
+            resultBox.style.display = "none";
+
+
+            if (!issueId ||
+                !dueDateValue ||
+                !returnDateValue) {
+
+                message.textContent =
+                    "Please fill all the fields.";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            const dueDate =
+                new Date(dueDateValue);
+
+            const returnDate =
+                new Date(returnDateValue);
+
+
+            if (returnDate < dueDate) {
+
+                const lateDays = 0;
+                const fine = 0;
+
+                showResult(
+                    issueId,
+                    returnDateValue,
+                    lateDays,
+                    fine
+                );
+
+                message.textContent =
+                    "Book returned on or before the due date.";
+
+                message.style.color = "green";
+
+                return;
+            }
+
+
+            const difference =
+                returnDate.getTime() -
+                dueDate.getTime();
+
+
+            const lateDays =
+                Math.floor(
+                    difference /
+                    (1000 * 60 * 60 * 24)
+                );
+
+
+            const fine =
+                lateDays * FINE_PER_DAY;
+
+
+            showResult(
+                issueId,
+                returnDateValue,
+                lateDays,
+                fine
+            );
+
+
+            message.textContent =
+                "Book returned successfully!";
+
+            message.style.color = "green";
+
+        }
+
+
+        function showResult(
+            issueId,
+            returnDate,
+            lateDays,
+            fine
+        ) {
+
+            document.getElementById(
+                "resultIssueId"
+            ).textContent = issueId;
+
+
+            document.getElementById(
+                "resultReturnDate"
+            ).textContent = returnDate;
+
+
+            document.getElementById(
+                "lateDays"
+            ).textContent = lateDays;
+
+
+            document.getElementById(
+                "fineAmount"
+            ).textContent = fine.toFixed(2);
+
+
+            document.getElementById(
+                "resultBox"
+            ).style.display = "block";
+
+        }
+
+
+        function goBack() {
+
+            window.location.href =
+                "dashboard.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
